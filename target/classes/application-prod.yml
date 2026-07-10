@@ -1,0 +1,21 @@
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    com.mpva: INFO
+    org.springframework.security: WARN
+    root: WARN
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
+
+mpva:
+  storage:
+    provider: s3
+  rate-limit:
+    enabled: true

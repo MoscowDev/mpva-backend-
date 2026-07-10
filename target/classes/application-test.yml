@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:tc:mysql:8.0.33:///mpva_test_db
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+logging:
+  level:
+    com.mpva: DEBUG
+
+mpva:
+  storage:
+    provider: local
+  rate-limit:
+    enabled: false
+  security:
+    jwt:
+      secret: dGVzdC1zZWNyZXQta2V5LW9ubHktZm9yLXRlc3RpbmctbXB2YS1iYWNrZW5k
+      access-token-expiration: 3600
+      refresh-token-expiration: 86400
