@@ -2,9 +2,9 @@ package com.mpva.user.mapper;
 
 import com.mpva.security.Role;
 import com.mpva.user.application.dto.UserResponse;
+import com.mpva.user.domain.aggregate.ProfileType;
 import com.mpva.user.domain.aggregate.User;
 import com.mpva.user.domain.aggregate.UserProfile;
-import com.mpva.user.domain.aggregate.UserRole;
 import com.mpva.user.domain.aggregate.UserStatus;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -15,8 +15,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-07-03T22:41:41+0100",
-    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 24.0.2 (Oracle Corporation)"
+    date = "2026-07-15T10:45:05+0100",
+    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 17.0.19 (Microsoft)"
 )
 @Component
 public class UserMapperImpl implements UserMapper {
@@ -38,7 +38,7 @@ public class UserMapperImpl implements UserMapper {
         String phoneNumber = null;
         UserStatus status = null;
         Set<Role> roles = null;
-        UserRole role = null;
+        ProfileType profileType = null;
         boolean emailVerified = false;
         boolean phoneVerified = false;
         Instant lastLoginAt = null;
@@ -58,13 +58,13 @@ public class UserMapperImpl implements UserMapper {
         if ( set != null ) {
             roles = new LinkedHashSet<Role>( set );
         }
-        role = user.getRole();
+        profileType = user.getProfileType();
         emailVerified = user.isEmailVerified();
         phoneVerified = user.isPhoneVerified();
         lastLoginAt = user.getLastLoginAt();
         createdAt = user.getCreatedAt();
 
-        UserResponse userResponse = new UserResponse( id, email, name, phoneNumber, status, roles, role, firstName, lastName, fullName, dateOfBirth, gender, emailVerified, phoneVerified, lastLoginAt, createdAt );
+        UserResponse userResponse = new UserResponse( id, email, name, phoneNumber, status, roles, profileType, firstName, lastName, fullName, dateOfBirth, gender, emailVerified, phoneVerified, lastLoginAt, createdAt );
 
         return userResponse;
     }

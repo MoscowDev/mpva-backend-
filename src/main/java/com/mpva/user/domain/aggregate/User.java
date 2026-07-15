@@ -3,6 +3,7 @@ package com.mpva.user.domain.aggregate;
 import com.mpva.user.domain.event.UserRegisteredEvent;
 import com.mpva.user.domain.event.UserStatusChangedEvent;
 import com.mpva.user.domain.event.UserRoleChangedEvent;
+import com.mpva.user.domain.event.UserLockedEvent;
 import com.mpva.security.Role;
 import com.mpva.shared.domain.AggregateRoot;
 import com.mpva.shared.exception.BusinessRuleViolationException;
@@ -17,7 +18,6 @@ import java.util.Set;
 @Getter
 @Setter
 @Entity
-@Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "users", indexes = {
         @Index(name = "idx_users_email", columnList = "email", unique = true),
         @Index(name = "idx_users_phone", columnList = "phone_number"),
@@ -39,8 +39,8 @@ public class User extends AggregateRoot {
     private String password;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "role", length = 50)
-    private UserRole role;
+    @Column(name = "profile_type", length = 50)
+    private ProfileType profileType;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 30)
@@ -81,14 +81,9 @@ public class User extends AggregateRoot {
         user.phoneNumber = phoneNumber;
         user.password = passwordHash;
         user.name = firstName + " " + lastName;
-        if (initialRole == Role.PROPERTY_OWNER) {
-            user.role = UserRole.SELLER;
-        } else if (initialRole == Role.ADMINISTRATOR) {
-            user.role = UserRole.ADMIN;
-        } else {
-            user.role = UserRole.BUYER;
-        }
-        user.status = UserStatus.PENDING_VERIFICATION;
+        user.profileType = ProfileType.NONE;
+        user.status = UserStatus.ACTIVE;
+        user.emailVerified = true;
         user.roles = new HashSet<>(Set.of(initialRole));
         user.profile = new UserProfile();
         user.profile.setFirstName(firstName);
@@ -153,6 +148,7 @@ public class User extends AggregateRoot {
         this.failedLoginAttempts++;
         if (this.failedLoginAttempts >= 5) {
             this.lockedUntil = Instant.now().plusSeconds(1800); // 30 min lockout
+            registerEvent(new UserLockedEvent(getId()));
         }
     }
 

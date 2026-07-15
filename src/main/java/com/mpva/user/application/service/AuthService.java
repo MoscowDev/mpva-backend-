@@ -103,6 +103,34 @@ public class AuthService {
         return userMapper.toResponse(user);
     }
 
+    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('PERMISSION_ADMIN_USER_MANAGEMENT')")
+    public String createStaff(com.mpva.user.application.dto.CreateStaffRequest request) {
+        if (userRepository.existsByEmailAndDeletedFalse(request.email())) {
+            throw new DuplicateResourceException("User", "email", request.email());
+        }
+        if (userRepository.existsByPhoneNumberAndDeletedFalse(request.phoneNumber())) {
+            throw new DuplicateResourceException("User", "phone", request.phoneNumber());
+        }
+
+        passwordPolicy.validate(request.password());
+
+        User user = User.register(
+                request.email(),
+                request.phoneNumber(),
+                passwordEncoder.encode(request.password()),
+                request.firstName(),
+                request.lastName(),
+                request.role()
+        );
+        user.activate(); // Staff don't need email verification link
+
+        userRepository.save(user);
+        eventPublisher.publishAll(user);
+
+        log.info("Staff account created: {}", user.getEmail());
+        return request.password();
+    }
+
     public AuthDtos.TokenResponse login(AuthDtos.LoginRequest request, String deviceInfo, String ipAddress) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.email(), request.password())
@@ -131,7 +159,7 @@ public class AuthService {
         refreshTokenRepository.save(refreshToken);
 
         return AuthDtos.TokenResponse.of(accessToken, rawRefreshToken,
-                jwtProperties.getAccessTokenExpiration(), userMapper.toResponse(user));
+                jwtProperties.getAccessTokenExpiration(), jwtProperties.getRefreshTokenExpiration(), userMapper.toResponse(user));
     }
 
     public AuthDtos.TokenResponse refresh(AuthDtos.RefreshTokenRequest request) {
@@ -161,15 +189,19 @@ public class AuthService {
         refreshTokenRepository.save(newRefreshToken);
 
         return AuthDtos.TokenResponse.of(newAccessToken, newRefreshTokenStr,
-                jwtProperties.getAccessTokenExpiration(), userMapper.toResponse(user));
+                jwtProperties.getAccessTokenExpiration(), jwtProperties.getRefreshTokenExpiration(), userMapper.toResponse(user));
     }
 
     public void logout(String accessToken) {
         tokenBlacklistService.blacklist(accessToken);
-        String email = jwtService.extractSubject(accessToken);
-        userRepository.findByEmailAndDeletedFalse(email).ifPresent(user ->
-                refreshTokenRepository.revokeAllByUserId(user.getId(), Instant.now())
-        );
+        try {
+            String email = jwtService.extractSubject(accessToken);
+            userRepository.findByEmailAndDeletedFalse(email).ifPresent(user ->
+                    refreshTokenRepository.revokeAllByUserId(user.getId(), Instant.now())
+            );
+        } catch (Exception e) {
+            log.warn("Could not extract subject during logout (likely expired token): {}", e.getMessage());
+        }
     }
 
     public void verifyEmail(String token) {

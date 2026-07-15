@@ -35,6 +35,11 @@ public class TokenBlacklistService {
     }
 
     public boolean isBlacklisted(String token) {
-        return Boolean.TRUE.equals(redisTemplate.hasKey(BLACKLIST_PREFIX + token));
+        try {
+            return Boolean.TRUE.equals(redisTemplate.hasKey(BLACKLIST_PREFIX + token));
+        } catch (Exception e) {
+            log.warn("Could not check token blacklist (Redis may be down): {}", e.getMessage());
+            return false;
+        }
     }
 }

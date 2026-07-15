@@ -7,7 +7,10 @@ import com.mpva.user.mapper.SellerMapper;
 import com.mpva.shared.domain.DomainEventPublisher;
 import com.mpva.shared.exception.DuplicateResourceException;
 import com.mpva.shared.exception.ResourceNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import com.mpva.user.infrastructure.persistence.UserRepository;
+import com.mpva.user.domain.aggregate.User;
+import com.mpva.user.domain.aggregate.ProfileType;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,29 +23,39 @@ public class SellerServiceImpl implements SellerService {
 
     private final SellerRepository sellerRepository;
     private final SellerMapper sellerMapper;
-    private final PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
     private final DomainEventPublisher eventPublisher;
 
     public SellerServiceImpl(SellerRepository sellerRepository,
                              SellerMapper sellerMapper,
-                             PasswordEncoder passwordEncoder,
+                             UserRepository userRepository,
                              DomainEventPublisher eventPublisher) {
         this.sellerRepository = sellerRepository;
         this.sellerMapper = sellerMapper;
-        this.passwordEncoder = passwordEncoder;
+        this.userRepository = userRepository;
         this.eventPublisher = eventPublisher;
     }
 
     @Override
     public SellerDtos.SellerResponse registerSeller(SellerDtos.CreateSellerRequest request) {
-        String encodedPassword = passwordEncoder.encode(request.password());
-        Seller seller = Seller.create(
-                request.email(),
-                request.name(),
-                encodedPassword
-        );
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByEmailAndDeletedFalse(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User", email));
+        
+        if (sellerRepository.existsById(user.getId())) {
+            throw new DuplicateResourceException("Seller profile already exists for this user");
+        }
+
+        Seller seller = Seller.create(user);
         seller = sellerRepository.save(seller);
-        eventPublisher.publishAll(seller);
+        
+        if (user.getProfileType() == ProfileType.NONE) {
+            user.setProfileType(ProfileType.SELLER);
+        } else if (user.getProfileType() == ProfileType.BUYER) {
+            user.setProfileType(ProfileType.BOTH);
+        }
+        userRepository.save(user);
+
         return sellerMapper.toResponse(seller);
     }
 

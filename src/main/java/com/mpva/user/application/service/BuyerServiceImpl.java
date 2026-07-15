@@ -7,7 +7,10 @@ import com.mpva.user.mapper.BuyerMapper;
 import com.mpva.shared.domain.DomainEventPublisher;
 import com.mpva.shared.exception.DuplicateResourceException;
 import com.mpva.shared.exception.ResourceNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import com.mpva.user.infrastructure.persistence.UserRepository;
+import com.mpva.user.domain.aggregate.User;
+import com.mpva.user.domain.aggregate.ProfileType;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,30 +23,39 @@ public class BuyerServiceImpl implements BuyerService {
 
     private final BuyerRepository buyerRepository;
     private final BuyerMapper buyerMapper;
-    private final PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
     private final DomainEventPublisher eventPublisher;
 
     public BuyerServiceImpl(BuyerRepository buyerRepository,
                             BuyerMapper buyerMapper,
-                            PasswordEncoder passwordEncoder,
+                            UserRepository userRepository,
                             DomainEventPublisher eventPublisher) {
         this.buyerRepository = buyerRepository;
         this.buyerMapper = buyerMapper;
-        this.passwordEncoder = passwordEncoder;
+        this.userRepository = userRepository;
         this.eventPublisher = eventPublisher;
     }
 
     @Override
     public BuyerDtos.BuyerResponse registerBuyer(BuyerDtos.CreateBuyerRequest request) {
-        String encodedPassword = passwordEncoder.encode(request.password());
-        Buyer buyer = Buyer.create(
-                request.email(),
-                request.name(),
-                encodedPassword,
-                request.budget()
-        );
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByEmailAndDeletedFalse(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User", email));
+        
+        if (buyerRepository.existsById(user.getId())) {
+            throw new DuplicateResourceException("Buyer profile already exists for this user");
+        }
+
+        Buyer buyer = Buyer.create(user, request.budget());
         buyer = buyerRepository.save(buyer);
-        eventPublisher.publishAll(buyer);
+        
+        if (user.getProfileType() == ProfileType.NONE) {
+            user.setProfileType(ProfileType.BUYER);
+        } else if (user.getProfileType() == ProfileType.SELLER) {
+            user.setProfileType(ProfileType.BOTH);
+        }
+        userRepository.save(user);
+
         return buyerMapper.toResponse(buyer);
     }
 

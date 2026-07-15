@@ -13,9 +13,10 @@ public final class AuthDtos {
             @NotBlank @Email String email,
             @NotBlank @Pattern(regexp = "^(\\+234|0)[789][01]\\d{8}$", message = "Invalid Nigerian phone number")
             String phoneNumber,
-            @NotBlank @Size(min = 8, max = 100) String password,
+            @NotBlank @Size(min = 6, max = 100) String password,
             @NotBlank @Size(max = 100) String firstName,
-            @NotBlank @Size(max = 100) String lastName
+            @NotBlank @Size(max = 100) String lastName,
+            String accountType
     ) {}
 
     public record LoginRequest(
@@ -29,7 +30,7 @@ public final class AuthDtos {
 
     public record ChangePasswordRequest(
             @NotBlank String currentPassword,
-            @NotBlank @Size(min = 8, max = 100) String newPassword
+            @NotBlank @Size(min = 6, max = 100) String newPassword
     ) {}
 
     public record ForgotPasswordRequest(
@@ -38,18 +39,19 @@ public final class AuthDtos {
 
     public record ResetPasswordRequest(
             @NotBlank String token,
-            @NotBlank @Size(min = 8, max = 100) String newPassword
+            @NotBlank @Size(min = 6, max = 100) String newPassword
     ) {}
 
     public record TokenResponse(
             String accessToken,
             String refreshToken,
             long expiresIn,
+            long refreshExpiresIn,
             String tokenType,
             UserResponse user
     ) {
-        public static TokenResponse of(String accessToken, String refreshToken, long expiresIn, UserResponse user) {
-            return new TokenResponse(accessToken, refreshToken, expiresIn, "Bearer", user);
+        public static TokenResponse of(String accessToken, String refreshToken, long expiresIn, long refreshExpiresIn, UserResponse user) {
+            return new TokenResponse(accessToken, refreshToken, expiresIn, refreshExpiresIn, "Bearer", user);
         }
     }
 }

@@ -4,30 +4,31 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import com.mpva.shared.domain.BaseEntity;
+
 @Getter
 @Setter
 @Entity
 @Table(name = "buyers")
-@PrimaryKeyJoinColumn(name = "id")
-public class Buyer extends User {
+public class Buyer extends BaseEntity {
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @MapsId
+    @JoinColumn(name = "id")
+    private User user;
 
     @Column(name = "budget")
     private Float budget;
 
     public Buyer() {
         super();
-        this.setRole(UserRole.BUYER);
     }
 
-    public static Buyer create(String email, String name, String passwordHash, Float budget) {
+    public static Buyer create(User user, Float budget) {
         Buyer buyer = new Buyer();
-        buyer.setEmail(email);
-        buyer.setName(name);
-        buyer.setPassword(passwordHash);
+        buyer.setId(user.getId());
+        buyer.setUser(user);
         buyer.setBudget(budget);
-        buyer.setPhoneNumber(""); 
-        buyer.setStatus(UserStatus.ACTIVE);
-        buyer.register();
         return buyer;
     }
 

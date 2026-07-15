@@ -107,7 +107,7 @@ public class GlobalExceptionHandler {
         String traceId = UUID.randomUUID().toString();
         log.error("[{}] Unhandled exception at {}: {}", traceId, request.getRequestURI(), ex.getMessage(), ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(ApiResponse.error("An unexpected error occurred. Reference: " + traceId, traceId));
+                .body(ApiResponse.error("An unexpected error occurred. Reference: " + traceId + " | Error details: " + ex.getMessage() + " | Cause: " + (ex.getCause() != null ? ex.getCause().getMessage() : "none"), traceId));
     }
 
     private ProblemDetail buildProblem(HttpStatus status, String detail, String instance, String errorCode) {

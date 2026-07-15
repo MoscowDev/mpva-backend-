@@ -1,16 +1,17 @@
 package com.mpva.user.mapper;
 
 import com.mpva.user.application.dto.SellerDtos;
+import com.mpva.user.domain.aggregate.ProfileType;
 import com.mpva.user.domain.aggregate.Seller;
-import com.mpva.user.domain.aggregate.UserRole;
+import com.mpva.user.domain.aggregate.User;
 import com.mpva.user.domain.aggregate.UserStatus;
 import javax.annotation.processing.Generated;
 import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-07-03T22:41:42+0100",
-    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 24.0.2 (Oracle Corporation)"
+    date = "2026-07-15T10:45:07+0100",
+    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 17.0.19 (Microsoft)"
 )
 @Component
 public class SellerMapperImpl implements SellerMapper {
@@ -21,20 +22,80 @@ public class SellerMapperImpl implements SellerMapper {
             return null;
         }
 
-        String id = null;
         String email = null;
         String name = null;
         UserStatus status = null;
-        UserRole role = null;
+        ProfileType role = null;
+        String id = null;
 
+        email = sellerUserEmail( seller );
+        name = sellerUserName( seller );
+        status = sellerUserStatus( seller );
+        role = sellerUserProfileType( seller );
         id = seller.getId();
-        email = seller.getEmail();
-        name = seller.getName();
-        status = seller.getStatus();
-        role = seller.getRole();
 
         SellerDtos.SellerResponse sellerResponse = new SellerDtos.SellerResponse( id, email, name, status, role );
 
         return sellerResponse;
+    }
+
+    private String sellerUserEmail(Seller seller) {
+        if ( seller == null ) {
+            return null;
+        }
+        User user = seller.getUser();
+        if ( user == null ) {
+            return null;
+        }
+        String email = user.getEmail();
+        if ( email == null ) {
+            return null;
+        }
+        return email;
+    }
+
+    private String sellerUserName(Seller seller) {
+        if ( seller == null ) {
+            return null;
+        }
+        User user = seller.getUser();
+        if ( user == null ) {
+            return null;
+        }
+        String name = user.getName();
+        if ( name == null ) {
+            return null;
+        }
+        return name;
+    }
+
+    private UserStatus sellerUserStatus(Seller seller) {
+        if ( seller == null ) {
+            return null;
+        }
+        User user = seller.getUser();
+        if ( user == null ) {
+            return null;
+        }
+        UserStatus status = user.getStatus();
+        if ( status == null ) {
+            return null;
+        }
+        return status;
+    }
+
+    private ProfileType sellerUserProfileType(Seller seller) {
+        if ( seller == null ) {
+            return null;
+        }
+        User user = seller.getUser();
+        if ( user == null ) {
+            return null;
+        }
+        ProfileType profileType = user.getProfileType();
+        if ( profileType == null ) {
+            return null;
+        }
+        return profileType;
     }
 }

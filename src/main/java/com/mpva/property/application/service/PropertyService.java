@@ -12,6 +12,7 @@ import com.mpva.property.infrastructure.persistence.PropertyRepository;
 import com.mpva.property.mapper.PropertyMapper;
 import com.mpva.shared.api.PagedResponse;
 import com.mpva.shared.domain.DomainEventPublisher;
+import com.mpva.user.infrastructure.persistence.UserRepository;
 import com.mpva.shared.exception.BusinessRuleViolationException;
 import com.mpva.shared.exception.ForbiddenException;
 import com.mpva.shared.exception.ResourceNotFoundException;
@@ -37,20 +38,30 @@ public class PropertyService {
     private final PropertyMapper propertyMapper;
     private final StorageService storageService;
     private final DomainEventPublisher eventPublisher;
+    private final UserRepository userRepository;
 
     public PropertyService(PropertyRepository propertyRepository,
                            PropertyDocumentRepository documentRepository,
                            PropertyMapper propertyMapper,
                            StorageService storageService,
-                           DomainEventPublisher eventPublisher) {
+                           DomainEventPublisher eventPublisher,
+                           UserRepository userRepository) {
         this.propertyRepository = propertyRepository;
         this.documentRepository = documentRepository;
         this.propertyMapper = propertyMapper;
         this.storageService = storageService;
         this.eventPublisher = eventPublisher;
+        this.userRepository = userRepository;
     }
 
-    public PropertyDtos.PropertyResponse createProperty(String ownerId, PropertyDtos.CreatePropertyRequest request) {
+    private String resolveUserId(String email) {
+        return userRepository.findByEmailAndDeletedFalse(email)
+                .map(com.mpva.user.domain.aggregate.User::getId)
+                .orElseThrow(() -> new ResourceNotFoundException("User", email));
+    }
+
+    public PropertyDtos.PropertyResponse createProperty(String ownerEmail, PropertyDtos.CreatePropertyRequest request) {
+        String ownerId = resolveUserId(ownerEmail);
         PropertyLocation location = new PropertyLocation(
                 request.streetAddress(), request.city(),
                 request.localGovernmentArea(), request.state(), "Nigeria",
@@ -74,7 +85,8 @@ public class PropertyService {
     }
 
     @Transactional(readOnly = true)
-    public PagedResponse<PropertyDtos.PropertyResponse> findByOwner(String ownerId, Pageable pageable) {
+    public PagedResponse<PropertyDtos.PropertyResponse> findByOwner(String ownerEmail, Pageable pageable) {
+        String ownerId = resolveUserId(ownerEmail);
         Page<PropertyDtos.PropertyResponse> page = propertyRepository
                 .findAllByOwnerIdAndDeletedFalse(ownerId, pageable)
                 .map(propertyMapper::toResponse);
@@ -82,7 +94,7 @@ public class PropertyService {
     }
 
     @Transactional(readOnly = true)
-    @PreAuthorize("hasAuthority('PERMISSION_PROPERTY_READ')")
+    @PreAuthorize("permitAll()")
     public PagedResponse<PropertyDtos.PropertyResponse> searchProperties(
             PropertyDtos.PropertySearchRequest searchRequest, Pageable pageable) {
         Page<PropertyDtos.PropertyResponse> page = propertyRepository
@@ -92,10 +104,10 @@ public class PropertyService {
         return PagedResponse.from(page);
     }
 
-    public PropertyDtos.PropertyResponse updateProperty(String propertyId, String requestingUserId,
+    public PropertyDtos.PropertyResponse updateProperty(String propertyId, String requestingUserEmail,
                                                          PropertyDtos.UpdatePropertyRequest request) {
         Property property = getProperty(propertyId);
-        assertOwnership(property, requestingUserId);
+        assertOwnership(property, resolveUserId(requestingUserEmail));
 
         property.updateDetails(request.title(), request.description(), request.propertyType(),
                 request.estimatedValue(), request.bedrooms(), request.bathrooms(), request.yearBuilt());
@@ -103,20 +115,20 @@ public class PropertyService {
         return propertyMapper.toResponse(propertyRepository.save(property));
     }
 
-    public PropertyDtos.PropertyResponse submitProperty(String propertyId, String requestingUserId) {
+    public PropertyDtos.PropertyResponse submitProperty(String propertyId, String requestingUserEmail) {
         Property property = getProperty(propertyId);
-        assertOwnership(property, requestingUserId);
+        assertOwnership(property, resolveUserId(requestingUserEmail));
         property.submit();
         property = propertyRepository.save(property);
         eventPublisher.publishAll(property);
         return propertyMapper.toResponse(property);
     }
 
-    public PropertyDtos.DocumentResponse uploadDocument(String propertyId, String requestingUserId,
+    public PropertyDtos.DocumentResponse uploadDocument(String propertyId, String requestingUserEmail,
                                                          DocumentType documentType, String documentName,
                                                          MultipartFile file) throws IOException {
         Property property = getProperty(propertyId);
-        assertOwnership(property, requestingUserId);
+        assertOwnership(property, resolveUserId(requestingUserEmail));
 
         if (property.getStatus() != PropertyStatus.DRAFT && property.getStatus() != PropertyStatus.REJECTED) {
             throw new BusinessRuleViolationException("Documents can only be uploaded for DRAFT or REJECTED properties");
@@ -138,9 +150,9 @@ public class PropertyService {
         return propertyMapper.toDocumentResponse(document);
     }
 
-    public void deleteDocument(String propertyId, String documentId, String requestingUserId) {
+    public void deleteDocument(String propertyId, String documentId, String requestingUserEmail) {
         Property property = getProperty(propertyId);
-        assertOwnership(property, requestingUserId);
+        assertOwnership(property, resolveUserId(requestingUserEmail));
 
         PropertyDocument document = documentRepository
                 .findByIdAndPropertyIdAndDeletedFalse(documentId, propertyId)
@@ -151,15 +163,16 @@ public class PropertyService {
         propertyRepository.save(property);
     }
 
-    public void deleteProperty(String propertyId, String requestingUserId) {
+    public void deleteProperty(String propertyId, String requestingUserEmail) {
         Property property = getProperty(propertyId);
-        assertOwnership(property, requestingUserId);
+        String userId = resolveUserId(requestingUserEmail);
+        assertOwnership(property, userId);
 
         if (property.getStatus() == PropertyStatus.UNDER_VERIFICATION) {
             throw new BusinessRuleViolationException("Cannot delete a property that is currently under verification");
         }
 
-        property.softDelete(requestingUserId);
+        property.softDelete(userId);
         propertyRepository.save(property);
     }
 

@@ -14,7 +14,7 @@ public record UserResponse(
         String phoneNumber,
         UserStatus status,
         Set<Role> roles,
-        com.mpva.user.domain.aggregate.UserRole role,
+        com.mpva.user.domain.aggregate.ProfileType profileType,
         String firstName,
         String lastName,
         String fullName,

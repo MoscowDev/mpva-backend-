@@ -25,9 +25,20 @@ import org.springframework.web.bind.annotation.*;
 public class UserController {
 
     private final UserService userService;
+    private final com.mpva.user.application.service.AuthService authService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, com.mpva.user.application.service.AuthService authService) {
         this.userService = userService;
+        this.authService = authService;
+    }
+
+    @Operation(summary = "Create staff account (admin)")
+    @PostMapping
+    @PreAuthorize("hasAuthority('PERMISSION_ADMIN_USER_MANAGEMENT')")
+    public ResponseEntity<ApiResponse<String>> createStaff(
+            @Valid @RequestBody com.mpva.user.application.dto.CreateStaffRequest request) {
+        String tempPassword = authService.createStaff(request);
+        return ResponseEntity.ok(ApiResponse.success("Staff account created successfully. Temporary password: " + tempPassword, tempPassword));
     }
 
     @Operation(summary = "Get current authenticated user's profile")

@@ -13,6 +13,7 @@ import com.mpva.shared.domain.DomainEventPublisher;
 import com.mpva.shared.exception.BusinessRuleViolationException;
 import com.mpva.shared.exception.ResourceNotFoundException;
 import com.mpva.shared.storage.StorageService;
+import com.mpva.user.infrastructure.persistence.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -34,12 +35,13 @@ class PropertyServiceTest {
     @Mock private PropertyMapper propertyMapper;
     @Mock private StorageService storageService;
     @Mock private DomainEventPublisher eventPublisher;
+    @Mock private UserRepository userRepository;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
         propertyService = new PropertyService(
-                propertyRepository, documentRepository, propertyMapper, storageService, eventPublisher
+                propertyRepository, documentRepository, propertyMapper, storageService, eventPublisher, userRepository
         );
     }
 

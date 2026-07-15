@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Verification", description = "Property verification workflow management")
@@ -30,6 +31,7 @@ public class VerificationController {
     }
 
     @Operation(summary = "Submit a property for verification")
+    @PreAuthorize("hasAuthority('PERMISSION_VERIFICATION_REQUEST')")
     @PostMapping
     public ResponseEntity<ApiResponse<VerificationDtos.VerificationResponse>> createVerification(
             @Valid @RequestBody VerificationDtos.CreateVerificationRequest request,
@@ -51,6 +53,7 @@ public class VerificationController {
     }
 
     @Operation(summary = "List verifications by status (officer/admin)")
+    @PreAuthorize("hasAuthority('PERMISSION_VERIFICATION_REVIEW')")
     @GetMapping
     public ResponseEntity<ApiResponse<PagedResponse<VerificationDtos.VerificationResponse>>> listByStatus(
             @RequestParam(defaultValue = "PENDING") RequestStatus status,
@@ -62,6 +65,7 @@ public class VerificationController {
     }
 
     @Operation(summary = "Assign verification to an officer")
+    @PreAuthorize("hasAuthority('PERMISSION_VERIFICATION_ASSIGN')")
     @PostMapping("/{id}/assign")
     public ResponseEntity<ApiResponse<VerificationDtos.VerificationResponse>> assign(
             @PathVariable String id,
@@ -70,6 +74,7 @@ public class VerificationController {
     }
 
     @Operation(summary = "Mark survey step as completed")
+    @PreAuthorize("hasAuthority('PERMISSION_SURVEY_CONDUCT')")
     @PostMapping("/{id}/survey/complete")
     public ResponseEntity<ApiResponse<VerificationDtos.VerificationResponse>> completeSurvey(
             @PathVariable String id,
@@ -80,6 +85,7 @@ public class VerificationController {
     }
 
     @Operation(summary = "Mark legal review step as completed")
+    @PreAuthorize("hasAuthority('PERMISSION_LEGAL_REVIEW')")
     @PostMapping("/{id}/legal/complete")
     public ResponseEntity<ApiResponse<VerificationDtos.VerificationResponse>> completeLegal(
             @PathVariable String id,
@@ -90,6 +96,7 @@ public class VerificationController {
     }
 
     @Operation(summary = "Mark registry check step as completed")
+    @PreAuthorize("hasAuthority('PERMISSION_REGISTRY_CHECK')")
     @PostMapping("/{id}/registry/complete")
     public ResponseEntity<ApiResponse<VerificationDtos.VerificationResponse>> completeRegistry(
             @PathVariable String id,
@@ -100,6 +107,7 @@ public class VerificationController {
     }
 
     @Operation(summary = "Complete verification (approve)")
+    @PreAuthorize("hasAuthority('PERMISSION_VERIFICATION_APPROVE')")
     @PostMapping("/{id}/complete")
     public ResponseEntity<ApiResponse<VerificationDtos.VerificationResponse>> completeVerification(
             @PathVariable String id,
@@ -110,6 +118,7 @@ public class VerificationController {
     }
 
     @Operation(summary = "Fail a verification")
+    @PreAuthorize("hasAuthority('PERMISSION_VERIFICATION_REJECT')")
     @PostMapping("/{id}/fail")
     public ResponseEntity<ApiResponse<VerificationDtos.VerificationResponse>> failVerification(
             @PathVariable String id,
@@ -120,6 +129,7 @@ public class VerificationController {
     }
 
     @Operation(summary = "Escalate a verification")
+    @PreAuthorize("hasAuthority('PERMISSION_VERIFICATION_ESCALATE')")
     @PostMapping("/{id}/escalate")
     public ResponseEntity<ApiResponse<VerificationDtos.VerificationResponse>> escalate(
             @PathVariable String id,

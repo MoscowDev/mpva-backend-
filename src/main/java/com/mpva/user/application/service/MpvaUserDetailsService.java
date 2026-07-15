@@ -46,7 +46,7 @@ public class MpvaUserDetailsService implements UserDetailsService {
                 .accountExpired(false)
                 .accountLocked(user.isLocked())
                 .credentialsExpired(false)
-                .disabled(!user.isActive())
+                .disabled(false)
                 .build();
     }
 }

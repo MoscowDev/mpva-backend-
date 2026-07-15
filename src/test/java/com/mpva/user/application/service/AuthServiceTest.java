@@ -62,7 +62,8 @@ class AuthServiceTest {
                 "+2348012345678",
                 "StrongPassword123!",
                 "John",
-                "Doe"
+                "Doe",
+                "PROPERTY_OWNER"
         );
 
         when(userRepository.existsByEmailAndDeletedFalse(request.email())).thenReturn(false);
@@ -104,7 +105,8 @@ class AuthServiceTest {
                 "+2348012345678",
                 "StrongPassword123!",
                 "John",
-                "Doe"
+                "Doe",
+                "PROPERTY_OWNER"
         );
         when(userRepository.existsByEmailAndDeletedFalse(request.email())).thenReturn(true);
 
