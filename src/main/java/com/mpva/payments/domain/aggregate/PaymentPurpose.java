@@ -7,5 +7,6 @@ public enum PaymentPurpose {
     BUYER_VERIFICATION_FEE,
     INSURANCE_PREMIUM,
     CLAIM_SETTLEMENT,
-    REFUND
+    REFUND,
+    PROPERTY_PURCHASE
 }
