@@ -80,4 +80,14 @@ public class ClaimsController {
             @PathVariable String id, @Valid @RequestBody ClaimDtos.SettlementRequest request) {
         return ResponseEntity.ok(ApiResponse.success("Claim settled", claimsService.settle(id, request)));
     }
+    @Operation(summary = "Get claim statuses")
+    @GetMapping("/statuses")
+    @org.springframework.security.access.prepost.PreAuthorize("permitAll()")
+    public ResponseEntity<ApiResponse<java.util.List<String>>> getClaimStatuses() {
+        return ResponseEntity.ok(ApiResponse.success(
+                java.util.Arrays.stream(com.mpva.claims.domain.aggregate.ClaimStatus.values())
+                        .map(Enum::name)
+                        .toList()
+        ));
+    }
 }
