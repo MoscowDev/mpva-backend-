@@ -76,7 +76,8 @@ public class SecurityConfiguration {
                                 "/api/v1/properties/search",
                                 "/api/v1/properties/*",
                                 "/api/v1/reports/verify/**",
-                                "/api/v1/trust-scores/property/**"
+                                "/api/v1/trust-scores/property/**",
+                                "/api/v1/payments/webhook"
                         ).permitAll()
                         // Files download (static local storage)
                         .requestMatchers(HttpMethod.GET, "/files/**").permitAll()
