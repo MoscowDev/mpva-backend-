@@ -91,6 +91,15 @@ public class VerificationService {
         return PagedResponse.from(page);
     }
 
+    @Transactional(readOnly = true)
+    public PagedResponse<VerificationDtos.VerificationResponse> findByOwner(
+            String ownerId, Pageable pageable) {
+        Page<VerificationDtos.VerificationResponse> page = verificationRepository
+                .findAllByOwnerIdAndDeletedFalse(ownerId, pageable)
+                .map(verificationMapper::toResponse);
+        return PagedResponse.from(page);
+    }
+
     @PreAuthorize("hasAuthority('PERMISSION_VERIFICATION_ASSIGN')")
     public VerificationDtos.VerificationResponse assignOfficer(
             String verificationId, VerificationDtos.AssignOfficerRequest request) {

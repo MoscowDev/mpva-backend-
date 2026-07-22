@@ -111,6 +111,7 @@ public class VerificationRequest extends AggregateRoot {
     public static VerificationRequest create(String propertyId, String buyerId, String ownerId,
                                               VerificationPriority priority, int slaDurationHours) {
         VerificationRequest vr = new VerificationRequest();
+        vr.setId(UUID.randomUUID().toString());
         vr.reference = generateReference();
         vr.propertyId = propertyId;
         vr.buyerId = buyerId;

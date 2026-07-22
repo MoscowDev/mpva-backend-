@@ -64,6 +64,17 @@ public class VerificationController {
                 PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "dueDate")))));
     }
 
+    @Operation(summary = "Get all verifications requested by current user")
+    @GetMapping("/my")
+    public ResponseEntity<ApiResponse<PagedResponse<VerificationDtos.VerificationResponse>>> getMyVerifications(
+            @AuthenticationPrincipal UserDetails principal,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(ApiResponse.success(
+            verificationService.findByOwner(principal.getUsername(),
+                PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt")))));
+    }
+
     @Operation(summary = "Assign verification to an officer")
     @PreAuthorize("hasAuthority('PERMISSION_VERIFICATION_ASSIGN')")
     @PostMapping("/{id}/assign")
@@ -137,5 +148,27 @@ public class VerificationController {
             @AuthenticationPrincipal UserDetails principal) {
         return ResponseEntity.ok(ApiResponse.success("Verification escalated",
                 verificationService.escalate(id, principal.getUsername(), request)));
+    }
+
+    @Operation(summary = "Get verification priorities")
+    @GetMapping("/priorities")
+    @PreAuthorize("permitAll()")
+    public ResponseEntity<ApiResponse<java.util.List<String>>> getPriorities() {
+        return ResponseEntity.ok(ApiResponse.success(
+                java.util.Arrays.stream(com.mpva.verification.domain.aggregate.VerificationPriority.values())
+                        .map(Enum::name)
+                        .toList()
+        ));
+    }
+
+    @Operation(summary = "Get verification statuses")
+    @GetMapping("/statuses")
+    @PreAuthorize("permitAll()")
+    public ResponseEntity<ApiResponse<java.util.List<String>>> getStatuses() {
+        return ResponseEntity.ok(ApiResponse.success(
+                java.util.Arrays.stream(com.mpva.verification.domain.aggregate.RequestStatus.values())
+                        .map(Enum::name)
+                        .toList()
+        ));
     }
 }
