@@ -228,8 +228,12 @@ public class NotificationEventHandler {
         notificationService.sendNotification(emailRequest);
     }
 
-    private User getUser(String userId) {
-        return userRepository.findByIdAndDeletedFalse(userId)
-                .orElseThrow(() -> new RuntimeException("User not found: " + userId));
+    private User getUser(String userIdOrEmail) {
+        if (userIdOrEmail != null && userIdOrEmail.contains("@")) {
+            return userRepository.findByEmailAndDeletedFalse(userIdOrEmail)
+                    .orElseThrow(() -> new RuntimeException("User not found by email: " + userIdOrEmail));
+        }
+        return userRepository.findByIdAndDeletedFalse(userIdOrEmail)
+                .orElseThrow(() -> new RuntimeException("User not found by ID: " + userIdOrEmail));
     }
 }
