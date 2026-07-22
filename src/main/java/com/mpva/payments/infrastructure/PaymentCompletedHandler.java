@@ -11,6 +11,7 @@ import com.mpva.payments.application.dto.PaymentDtos;
 import com.mpva.payments.application.service.PaymentService;
 import com.mpva.payments.domain.aggregate.PaymentPurpose;
 import com.mpva.payments.domain.event.PaymentCompletedEvent;
+
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Async;
@@ -25,7 +26,6 @@ public class PaymentCompletedHandler {
     private final ClaimsService claimsService;
     private final PaymentService paymentService;
     private final UserRepository userRepository;
-
     public PaymentCompletedHandler(InsuranceService insuranceService,
                                    ClaimsService claimsService,
                                    PaymentService paymentService,
@@ -61,6 +61,7 @@ public class PaymentCompletedHandler {
                 log.error("[PAYMENT EVENT] Failed to mark claim as settled for claimId={}: {}", event.getEntityId(), e.getMessage());
             }
         }
+
     }
 
     @Async

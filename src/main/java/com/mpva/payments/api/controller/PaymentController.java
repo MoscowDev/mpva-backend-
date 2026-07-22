@@ -76,4 +76,26 @@ public class PaymentController {
             @Valid @RequestBody PaymentDtos.RefundRequest request) {
         return ResponseEntity.ok(ApiResponse.success("Refund processed", paymentService.processRefund(id, request)));
     }
+
+    @Operation(summary = "Get payment purposes")
+    @GetMapping("/purposes")
+    @org.springframework.security.access.prepost.PreAuthorize("permitAll()")
+    public ResponseEntity<ApiResponse<java.util.List<String>>> getPaymentPurposes() {
+        return ResponseEntity.ok(ApiResponse.success(
+                java.util.Arrays.stream(com.mpva.payments.domain.aggregate.PaymentPurpose.values())
+                        .map(Enum::name)
+                        .toList()
+        ));
+    }
+
+    @Operation(summary = "Get payment statuses")
+    @GetMapping("/statuses")
+    @org.springframework.security.access.prepost.PreAuthorize("permitAll()")
+    public ResponseEntity<ApiResponse<java.util.List<String>>> getPaymentStatuses() {
+        return ResponseEntity.ok(ApiResponse.success(
+                java.util.Arrays.stream(com.mpva.payments.domain.aggregate.PaymentStatus.values())
+                        .map(Enum::name)
+                        .toList()
+        ));
+    }
 }
