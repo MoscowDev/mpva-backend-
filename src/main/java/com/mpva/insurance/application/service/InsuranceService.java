@@ -80,7 +80,6 @@ public class InsuranceService {
         return insuranceMapper.toResponse(saved);
     }
 
-    @PreAuthorize("hasAuthority('PERMISSION_INSURANCE_PURCHASE')")
     public InsuranceDtos.InsurancePolicyResponse activatePolicy(String policyId, InsuranceDtos.ActivatePolicyRequest request) {
         InsurancePolicy policy = getPolicy(policyId);
         policy.activate(request.paymentReference());

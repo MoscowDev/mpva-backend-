@@ -61,6 +61,7 @@ public class InsuranceController {
     }
 
     @Operation(summary = "Activate a policy after payment")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('PERMISSION_INSURANCE_PURCHASE')")
     @PostMapping("/{id}/activate")
     public ResponseEntity<ApiResponse<InsuranceDtos.InsurancePolicyResponse>> activatePolicy(
             @PathVariable String id,
@@ -74,5 +75,16 @@ public class InsuranceController {
             @PathVariable String id,
             @RequestParam String reason) {
         return ResponseEntity.ok(ApiResponse.success("Policy cancelled", insuranceService.cancelPolicy(id, reason)));
+    }
+
+    @Operation(summary = "Get risk classifications")
+    @GetMapping("/risk-classifications")
+    @org.springframework.security.access.prepost.PreAuthorize("permitAll()")
+    public ResponseEntity<ApiResponse<java.util.List<String>>> getRiskClassifications() {
+        return ResponseEntity.ok(ApiResponse.success(
+                java.util.Arrays.stream(com.mpva.trustscore.domain.aggregate.RiskClassification.values())
+                        .map(Enum::name)
+                        .toList()
+        ));
     }
 }
