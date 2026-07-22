@@ -84,4 +84,12 @@ public class DocumentServiceImpl implements DocumentService {
         doc = documentRepository.save(doc);
         return documentMapper.toResponse(doc);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<DocumentDtos.DocumentResponse> getAllDocuments() {
+        return documentRepository.findAll().stream()
+                .map(documentMapper::toResponse)
+                .collect(Collectors.toList());
+    }
 }

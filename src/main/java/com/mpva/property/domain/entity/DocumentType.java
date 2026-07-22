@@ -10,5 +10,6 @@ public enum DocumentType {
     COURT_ORDER,
     GAZETTE,
     POWER_OF_ATTORNEY,
+    PROPERTY_IMAGE,
     OTHER
 }

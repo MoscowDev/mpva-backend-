@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -61,5 +62,21 @@ public class DocumentController {
     @PostMapping("/{id}/verify")
     public ResponseEntity<ApiResponse<DocumentDtos.DocumentResponse>> verify(@PathVariable String id) {
         return ResponseEntity.ok(ApiResponse.success("Document verified successfully", documentService.verifyDocument(id)));
+    }
+
+    @Operation(summary = "Get all documents")
+    @GetMapping
+    public ResponseEntity<ApiResponse<List<DocumentDtos.DocumentResponse>>> getAllDocuments() {
+        return ResponseEntity.ok(ApiResponse.success(documentService.getAllDocuments()));
+    }
+
+    @Operation(summary = "Get document types")
+    @GetMapping("/types")
+    public ResponseEntity<ApiResponse<List<String>>> getDocumentTypes() {
+        return ResponseEntity.ok(ApiResponse.success(
+                java.util.Arrays.stream(com.mpva.document.domain.entity.DocumentType.values())
+                        .map(Enum::name)
+                        .toList()
+        ));
     }
 }

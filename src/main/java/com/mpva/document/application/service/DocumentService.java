@@ -10,4 +10,5 @@ public interface DocumentService {
     List<DocumentDtos.DocumentResponse> getDocumentsByVerification(String verificationRequestId);
     List<DocumentDtos.DocumentResponse> getDocumentsBySeller(String sellerId);
     DocumentDtos.DocumentResponse verifyDocument(String id);
+    List<DocumentDtos.DocumentResponse> getAllDocuments();
 }
