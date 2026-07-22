@@ -23,6 +23,7 @@ com\mpva\user\application\dto\AuthDtos$TokenResponse.class
 com\mpva\shared\exception\DuplicateResourceException.class
 com\mpva\user\domain\event\PasswordChangedEvent.class
 com\mpva\verification\application\dto\VerificationDtos.class
+com\mpva\user\domain\aggregate\ProfileType.class
 com\mpva\user\application\service\MpvaUserDetailsService.class
 com\mpva\shared\domain\BVN.class
 com\mpva\user\application\service\UserService.class
@@ -37,6 +38,7 @@ com\mpva\user\application\dto\AuthDtos.class
 com\mpva\user\domain\specification\ActiveUserSpecification.class
 com\mpva\shared\storage\S3StorageService.class
 com\mpva\administration\infrastructure\persistence\AuditLogRepository.class
+com\mpva\user\application\listener\UserAuditListener.class
 com\mpva\insurance\application\dto\InsuranceDtos$InsurancePolicyResponse.class
 com\mpva\user\application\dto\UserResponse.class
 com\mpva\user\domain\aggregate\Seller.class
@@ -47,8 +49,10 @@ com\mpva\verification\domain\event\VerificationSubmittedEvent.class
 com\mpva\property\domain\event\PropertyListedEvent.class
 com\mpva\survey\application\dto\SurveyDtos.class
 com\mpva\insurance\mapper\InsuranceMapperImpl.class
+com\mpva\escrow\api\controller\EscrowController.class
 com\mpva\insurance\domain\aggregate\InsurancePolicy.class
 com\mpva\insurance\application\dto\InsuranceDtos$GenerateQuoteRequest.class
+com\mpva\escrow\application\dto\EscrowDtos$EscrowResponse.class
 com\mpva\user\application\dto\BuyerDtos$CreateBuyerRequest.class
 com\mpva\trustscore\mapper\TrustScoreMapperImpl.class
 com\mpva\property\application\dto\PropertyDtos$CreatePropertyRequest.class
@@ -81,6 +85,7 @@ com\mpva\trustscore\application\dto\TrustScoreDtos$TrustScoreResponse.class
 com\mpva\verification\domain\event\VerificationEscalatedEvent.class
 com\mpva\claims\domain\aggregate\InsuranceClaim.class
 com\mpva\survey\application\dto\SurveyDtos$SurveyResponse.class
+com\mpva\property\infrastructure\event\PropertyEscrowEventHandler.class
 com\mpva\claims\domain\aggregate\ClaimStatus.class
 com\mpva\shared\infrastructure\SpringSecurityAuditorAware.class
 com\mpva\trustscore\infrastructure\persistence\TrustScoreRepository.class
@@ -117,6 +122,7 @@ com\mpva\user\application\dto\SellerDtos$CreateSellerRequest.class
 com\mpva\notifications\api\controller\NotificationController.class
 com\mpva\trustscore\api\controller\TrustScoreController.class
 com\mpva\verification\application\dto\VerificationDtos$CreateVerificationRequest.class
+com\mpva\escrow\domain\event\EscrowReleasedEvent.class
 com\mpva\user\domain\entity\EmailVerificationToken.class
 com\mpva\payments\domain\aggregate\PaymentType.class
 com\mpva\user\domain\aggregate\User.class
@@ -139,6 +145,7 @@ com\mpva\verification\domain\aggregate\VerificationRequest.class
 com\mpva\claims\application\dto\ClaimDtos$ClaimResponse.class
 com\mpva\notifications\domain\NotificationStatus.class
 com\mpva\trustscore\domain\aggregate\RiskClassification.class
+com\mpva\escrow\infrastructure\persistence\EscrowTransactionRepository.class
 com\mpva\payments\api\controller\PaymentController.class
 com\mpva\claims\application\dto\ClaimDtos$SettlementRequest.class
 com\mpva\user\application\service\SellerService.class
@@ -166,6 +173,7 @@ com\mpva\user\application\dto\AuthDtos$ResetPasswordRequest.class
 com\mpva\payments\application\dto\PaymentDtos$InitiatePaymentRequest.class
 com\mpva\trustscore\domain\event\TrustScoreCalculatedEvent.class
 com\mpva\security\JwtProperties.class
+com\mpva\escrow\domain\aggregate\EscrowStatus.class
 com\mpva\payments\application\dto\PaymentDtos.class
 com\mpva\shared\domain\DomainEventPublisher.class
 com\mpva\verification\domain\event\VerificationFailedEvent.class
@@ -176,6 +184,7 @@ com\mpva\survey\domain\aggregate\SurveyStatus.class
 com\mpva\user\api\controller\SellerController.class
 com\mpva\shared\exception\MpvaException.class
 com\mpva\user\domain\aggregate\Buyer.class
+com\mpva\escrow\application\dto\EscrowDtos.class
 com\mpva\survey\application\dto\SurveyDtos$CompleteSurveyRequest.class
 com\mpva\verification\application\dto\VerificationDtos$VerificationResponse.class
 com\mpva\property\domain\entity\PropertyDocument.class
@@ -206,7 +215,9 @@ com\mpva\claims\application\service\ClaimsService.class
 com\mpva\administration\application\dto\AdministrationDtos.class
 com\mpva\registry\api\controller\RegistryController.class
 com\mpva\notifications\application\dto\NotificationDtos$NotificationResponse.class
+com\mpva\user\domain\event\UserLockedEvent.class
 com\mpva\user\mapper\UserMapper.class
+com\mpva\user\infrastructure\persistence\AdminDataSeeder.class
 com\mpva\document\domain\event\DocumentUploadedEvent.class
 com\mpva\payments\infrastructure\persistence\PaymentRepository.class
 com\mpva\administration\domain\aggregate\AuditLog.class
@@ -231,6 +242,7 @@ com\mpva\shared\domain\BaseEntity.class
 com\mpva\user\application\dto\UpdateProfileRequest.class
 com\mpva\administration\domain\aggregate\PlatformConfig.class
 com\mpva\trustscore\domain\service\TrustScoreEngine.class
+com\mpva\escrow\infrastructure\event\EscrowPaymentEventHandler.class
 com\mpva\property\domain\aggregate\PropertyStatus.class
 com\mpva\registry\domain\aggregate\RegistryCheckStatus.class
 com\mpva\registry\application\dto\RegistryDtos$RegistryCheckResponse.class
@@ -242,7 +254,6 @@ com\mpva\legal\domain\aggregate\LegalReview.class
 com\mpva\insurance\mapper\InsuranceMapper.class
 com\mpva\verification\infrastructure\VerificationEscalationJob.class
 com\mpva\legal\domain\event\LegalReviewRejectedEvent.class
-com\mpva\user\domain\aggregate\UserRole.class
 com\mpva\administration\application\dto\AdministrationDtos$PlatformConfigResponse.class
 com\mpva\reports\application\ReportService.class
 com\mpva\shared\storage\LocalStorageService.class
@@ -255,6 +266,7 @@ com\mpva\reports\api\ReportController.class
 com\mpva\security\JwtService.class
 com\mpva\document\application\dto\DocumentDtos$DocumentResponse.class
 com\mpva\user\infrastructure\persistence\EmailVerificationTokenRepository.class
+com\mpva\escrow\domain\aggregate\EscrowTransaction.class
 com\mpva\shared\domain\Address.class
 com\mpva\shared\exception\ResourceNotFoundException.class
 com\mpva\user\mapper\BuyerMapperImpl.class
@@ -286,6 +298,8 @@ com\mpva\verification\mapper\VerificationMapper.class
 com\mpva\claims\api\controller\ClaimsController.class
 com\mpva\shared\infrastructure\RedisConfiguration.class
 com\mpva\verification\infrastructure\persistence\VerificationRepository.class
+com\mpva\escrow\domain\event\EscrowFundedEvent.class
+com\mpva\escrow\application\service\EscrowService.class
 com\mpva\reports\domain\GeneratedReport.class
 com\mpva\trustscore\infrastructure\config\TrustScoreProperties$Weights.class
 com\mpva\user\infrastructure\persistence\RefreshTokenRepository.class
@@ -299,6 +313,7 @@ com\mpva\user\domain\event\UserStatusChangedEvent.class
 com\mpva\insurance\api\controller\InsuranceController.class
 com\mpva\legal\application\dto\LegalDtos$AssignReviewerRequest.class
 com\mpva\security\RateLimitFilter.class
+com\mpva\user\application\dto\CreateStaffRequest.class
 com\mpva\user\application\service\BuyerService.class
 com\mpva\user\api\controller\AuthController.class
 com\mpva\verification\application\dto\VerificationDtos$AssignOfficerRequest.class
