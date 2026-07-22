@@ -1,6 +1,6 @@
 package com.mpva.verification.infrastructure;
 
-import com.mpva.property.domain.event.PropertySubmittedEvent;
+
 import com.mpva.shared.domain.DomainEventPublisher;
 import com.mpva.shared.exception.ResourceNotFoundException;
 import com.mpva.survey.domain.event.SurveyInspectionCompletedEvent;
@@ -28,20 +28,6 @@ public class PropertyVerificationEventHandler {
                                              DomainEventPublisher eventPublisher) {
         this.verificationRepository = verificationRepository;
         this.eventPublisher = eventPublisher;
-    }
-
-    @Async
-    @EventListener
-    @Transactional
-    public void onPropertySubmitted(PropertySubmittedEvent event) {
-        // Auto-create a standard verification request when property is submitted
-        VerificationRequest vr = VerificationRequest.create(
-                event.getAggregateId(), null, event.getOwnerId(),
-                VerificationPriority.STANDARD, 72
-        );
-        verificationRepository.save(vr);
-        eventPublisher.publishAll(vr);
-        log.info("[VERIFICATION] Auto-created verification {} for property {}", vr.getReference(), event.getAggregateId());
     }
 
     @Async

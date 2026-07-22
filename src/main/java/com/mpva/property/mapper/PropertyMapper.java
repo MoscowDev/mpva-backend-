@@ -14,6 +14,7 @@ public interface PropertyMapper {
     @Mapping(target = "localGovernmentArea", source = "location.localGovernmentArea")
     @Mapping(target = "state", source = "location.state")
     @Mapping(target = "documents", source = "documents")
+    @Mapping(target = "isExternal", source = "external")
     PropertyDtos.PropertyResponse toResponse(Property property);
 
     @Mapping(target = "documentType", source = "documentType")

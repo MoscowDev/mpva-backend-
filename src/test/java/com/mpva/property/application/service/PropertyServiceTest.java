@@ -58,10 +58,10 @@ class PropertyServiceTest {
                 "AMAC",
                 "FCT",
                 BigDecimal.valueOf(150000000),
-                5, 5, 2020
+                5, 5, 2020, null
         );
 
-        Property savedProperty = Property.create(ownerId, request.title(), request.propertyType(), null);
+        Property savedProperty = Property.create(ownerId, request.title(), request.propertyType(), null, false);
         when(propertyRepository.save(any(Property.class))).thenReturn(savedProperty);
         
         PropertyDtos.PropertyResponse responseDto = new PropertyDtos.PropertyResponse(

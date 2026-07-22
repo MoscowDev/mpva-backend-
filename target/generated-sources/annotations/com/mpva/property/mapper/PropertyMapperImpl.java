@@ -15,8 +15,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-07-15T10:45:06+0100",
-    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 17.0.19 (Microsoft)"
+    date = "2026-07-22T07:15:52+0100",
+    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 17.0.18 (Eclipse Adoptium)"
 )
 @Component
 public class PropertyMapperImpl implements PropertyMapper {
@@ -32,6 +32,7 @@ public class PropertyMapperImpl implements PropertyMapper {
         String localGovernmentArea = null;
         String state = null;
         List<PropertyDtos.DocumentResponse> documents = null;
+        boolean isExternal = false;
         String id = null;
         String ownerId = null;
         String title = null;
@@ -52,6 +53,7 @@ public class PropertyMapperImpl implements PropertyMapper {
         localGovernmentArea = propertyLocationLocalGovernmentArea( property );
         state = propertyLocationState( property );
         documents = propertyDocumentListToDocumentResponseList( property.getDocuments() );
+        isExternal = property.isExternal();
         id = property.getId();
         ownerId = property.getOwnerId();
         title = property.getTitle();
@@ -67,7 +69,7 @@ public class PropertyMapperImpl implements PropertyMapper {
         createdAt = property.getCreatedAt();
         updatedAt = property.getUpdatedAt();
 
-        PropertyDtos.PropertyResponse propertyResponse = new PropertyDtos.PropertyResponse( id, ownerId, title, description, propertyType, status, streetAddress, city, localGovernmentArea, state, estimatedValue, bedrooms, bathrooms, yearBuilt, verificationReference, trustScore, documents, createdAt, updatedAt );
+        PropertyDtos.PropertyResponse propertyResponse = new PropertyDtos.PropertyResponse( id, ownerId, title, description, propertyType, status, streetAddress, city, localGovernmentArea, state, estimatedValue, bedrooms, bathrooms, yearBuilt, verificationReference, trustScore, documents, createdAt, updatedAt, isExternal );
 
         return propertyResponse;
     }

@@ -46,7 +46,7 @@ public class PropertyVerificationStatusHandler {
         
         property.markVerified(event.getScore());
         propertyRepository.save(property);
-        log.info("[PROPERTY] Property {} status updated to VERIFIED with trust score {}", 
+        log.info("[PROPERTY] Property {} status updated to LISTED/VERIFIED with trust score {}", 
                 property.getId(), event.getScore());
     }
 

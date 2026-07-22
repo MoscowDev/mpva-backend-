@@ -26,7 +26,9 @@ public final class PropertyDtos {
             @Positive BigDecimal estimatedValue,
             Integer bedrooms,
             Integer bathrooms,
-            Integer yearBuilt
+            Integer yearBuilt,
+            String ownerId,
+            boolean isExternal
     ) {}
 
     public record UpdatePropertyRequest(
@@ -58,7 +60,8 @@ public final class PropertyDtos {
             Integer trustScore,
             List<DocumentResponse> documents,
             Instant createdAt,
-            Instant updatedAt
+            Instant updatedAt,
+            boolean isExternal
     ) {}
 
     public record DocumentResponse(

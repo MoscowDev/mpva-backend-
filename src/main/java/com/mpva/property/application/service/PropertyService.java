@@ -60,15 +60,20 @@ public class PropertyService {
                 .orElseThrow(() -> new ResourceNotFoundException("User", email));
     }
 
-    public PropertyDtos.PropertyResponse createProperty(String ownerEmail, PropertyDtos.CreatePropertyRequest request) {
-        String ownerId = resolveUserId(ownerEmail);
+    public PropertyDtos.PropertyResponse createProperty(String requesterEmail, PropertyDtos.CreatePropertyRequest request) {
+        String ownerId;
+        if (request.ownerId() != null && !request.ownerId().isBlank()) {
+            ownerId = request.ownerId();
+        } else {
+            ownerId = resolveUserId(requesterEmail);
+        }
         PropertyLocation location = new PropertyLocation(
                 request.streetAddress(), request.city(),
                 request.localGovernmentArea(), request.state(), "Nigeria",
                 null
         );
 
-        Property property = Property.create(ownerId, request.title(), request.propertyType(), location);
+        Property property = Property.create(ownerId, request.title(), request.propertyType(), location, request.isExternal());
         property.updateDetails(null, request.description(), null,
                 request.estimatedValue(), request.bedrooms(), request.bathrooms(), request.yearBuilt());
 
@@ -174,6 +179,22 @@ public class PropertyService {
 
         property.softDelete(userId);
         propertyRepository.save(property);
+    }
+
+    @Transactional
+    public void markPropertyInEscrow(String propertyId) {
+        Property property = getProperty(propertyId);
+        property.markInEscrow();
+        Property saved = propertyRepository.save(property);
+        eventPublisher.publishAll(saved);
+    }
+
+    @Transactional
+    public void markPropertySold(String propertyId) {
+        Property property = getProperty(propertyId);
+        property.markSold();
+        Property saved = propertyRepository.save(property);
+        eventPublisher.publishAll(saved);
     }
 
     private Property getProperty(String propertyId) {

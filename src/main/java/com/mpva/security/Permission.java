@@ -56,6 +56,9 @@ public enum Permission {
     PAYMENT_VIEW,
     PAYMENT_PROCESS,
     PAYMENT_REFUND,
+    
+    // ── Escrow ────────────────────────────────────────────────────────────────
+    ESCROW_RELEASE,
 
     // ── Reports ───────────────────────────────────────────────────────────────
     REPORT_GENERATE,

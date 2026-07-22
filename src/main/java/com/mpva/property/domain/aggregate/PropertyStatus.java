@@ -7,5 +7,8 @@ public enum PropertyStatus {
     VERIFIED,
     REJECTED,
     SUSPENDED,
-    ARCHIVED
+    ARCHIVED,
+    LISTED,
+    IN_ESCROW,
+    SOLD
 }
