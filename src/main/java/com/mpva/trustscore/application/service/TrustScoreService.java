@@ -32,7 +32,7 @@ public class TrustScoreService {
         this.eventPublisher = eventPublisher;
     }
 
-    @PreAuthorize("hasAuthority('PERMISSION_TRUST_SCORE_VIEW')")
+    // @PreAuthorize("hasAuthority('PERMISSION_TRUST_SCORE_VIEW')") // Removed because it's called internally by async handlers
     public TrustScoreDtos.TrustScoreResponse calculateAndSave(TrustScoreDtos.CalculateTrustScoreRequest request) {
         ScoreBreakdown breakdown = scoringEngine.calculate(
                 request.registryPassed(), request.ownerMatches(),
