@@ -15,6 +15,7 @@ public enum Role {
             Permission.INSURANCE_PURCHASE,
             Permission.CLAIM_SUBMIT,
             Permission.PAYMENT_VIEW,
+            Permission.PAYMENT_PROCESS,
             Permission.REPORT_VIEW,
             Permission.REPORT_DOWNLOAD,
             Permission.USER_READ
