@@ -176,18 +176,6 @@ mpva:
     provider: ${STORAGE_PROVIDER:local}
     local:
       base-path: ${LOCAL_STORAGE_PATH:./uploads}
-    s3:
-      bucket-name: ${AWS_S3_BUCKET:mpva-documents}
-      region: ${AWS_REGION:eu-west-1}
-      access-key: ${AWS_ACCESS_KEY:}
-      secret-key: ${AWS_SECRET_KEY:}
-      presigned-url-expiry: 3600   # 1 hour in seconds
-      allowed-content-types:
-        - image/jpeg
-        - image/png
-        - image/webp
-        - application/pdf
-      max-file-size-mb: 10
 
   # Trust Score Engine
   trust-score:

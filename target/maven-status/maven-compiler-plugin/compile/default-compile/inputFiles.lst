@@ -150,9 +150,9 @@ C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\exception\Unau
 C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\infrastructure\OpenApiConfiguration.java
 C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\infrastructure\RedisConfiguration.java
 C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\infrastructure\SpringSecurityAuditorAware.java
+C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\storage\CloudinaryConfiguration.java
+C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\storage\CloudinaryStorageService.java
 C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\storage\LocalStorageService.java
-C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\storage\S3Configuration.java
-C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\storage\S3StorageService.java
 C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\storage\StorageProperties.java
 C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\storage\StorageService.java
 C:\Users\DELL\Desktop\mpva-backend-\src\main\java\com\mpva\shared\storage\StoredFile.java

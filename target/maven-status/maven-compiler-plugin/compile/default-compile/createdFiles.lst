@@ -4,6 +4,7 @@ com\mpva\registry\mapper\RegistryMapperImpl.class
 com\mpva\user\application\service\AuthService.class
 com\mpva\security\SecurityAuditLogger.class
 com\mpva\administration\infrastructure\persistence\PlatformConfigRepository.class
+com\mpva\shared\storage\CloudinaryConfiguration.class
 com\mpva\user\domain\event\UserRegisteredEvent.class
 com\mpva\verification\domain\event\VerificationAssignedEvent.class
 com\mpva\user\domain\aggregate\UserStatus.class
@@ -15,6 +16,7 @@ com\mpva\verification\domain\event\VerificationCompletedEvent.class
 com\mpva\document\application\dto\DocumentDtos$CreateDocumentRequest.class
 com\mpva\user\domain\event\UserRoleChangedEvent.class
 com\mpva\shared\domain\NIN.class
+com\mpva\shared\storage\CloudinaryStorageService.class
 com\mpva\verification\application\dto\VerificationDtos$TimelineEntry.class
 com\mpva\property\domain\aggregate\Property.class
 com\mpva\verification\application\dto\VerificationDtos$EscalationRequest.class
@@ -36,7 +38,6 @@ com\mpva\user\domain\aggregate\UserProfile.class
 com\mpva\trustscore\mapper\TrustScoreMapper.class
 com\mpva\user\application\dto\AuthDtos.class
 com\mpva\user\domain\specification\ActiveUserSpecification.class
-com\mpva\shared\storage\S3StorageService.class
 com\mpva\administration\infrastructure\persistence\AuditLogRepository.class
 com\mpva\user\application\listener\UserAuditListener.class
 com\mpva\insurance\application\dto\InsuranceDtos$InsurancePolicyResponse.class
@@ -92,8 +93,6 @@ com\mpva\trustscore\infrastructure\persistence\TrustScoreRepository.class
 com\mpva\user\domain\policy\PasswordPolicy.class
 com\mpva\notifications\infrastructure\NotificationRepository.class
 com\mpva\payments\domain\aggregate\PaymentStatus.class
-com\mpva\shared\storage\StorageProperties$S3Config.class
-com\mpva\shared\storage\S3Configuration.class
 com\mpva\user\application\dto\AuthDtos$ForgotPasswordRequest.class
 com\mpva\notifications\domain\Notification.class
 com\mpva\payments\infrastructure\PaymentCompletedHandler.class

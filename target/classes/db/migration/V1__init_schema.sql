@@ -353,6 +353,7 @@ CREATE INDEX idx_lr_reviewer_id ON legal_reviews(reviewer_id);
 CREATE INDEX idx_lr_status ON legal_reviews(status);
 
 CREATE TABLE legal_review_encumbrances (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
     review_id VARCHAR(36) NOT NULL,
     encumbrance TEXT NOT NULL,
     CONSTRAINT fk_encumbrances_review FOREIGN KEY (review_id) REFERENCES legal_reviews(id) ON DELETE CASCADE
