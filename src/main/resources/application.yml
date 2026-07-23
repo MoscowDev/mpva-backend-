@@ -6,9 +6,9 @@ spring:
 
   # ── Database ─────────────────────────────────────────────────────────────────
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/mpva_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
-    username: ${DB_USERNAME:mpva_user}
-    password: ${DB_PASSWORD:mpva_pass}
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:mpva_db}?serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:default_pass}
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       pool-name: MpvaHikariPool
@@ -17,6 +17,11 @@ spring:
       connection-timeout: 30000
       idle-timeout: 600000
       max-lifetime: 1800000
+      data-source-properties:
+        sslMode: ${DB_SSL_MODE:VERIFY_CA}
+        allowPublicKeyRetrieval: ${DB_ALLOW_PK_RETRIEVAL:false}
+        trustCertificateKeyStoreUrl: ${TRUSTSTORE_URL:}
+        trustCertificateKeyStorePassword: ${TRUSTSTORE_PASSWORD:}
 
   # ── JPA ──────────────────────────────────────────────────────────────────────
   jpa:
@@ -149,6 +154,8 @@ springdoc:
 
 # ── MPVA Custom Properties ───────────────────────────────────────────────────
 mpva:
+  cors:
+    allowed-origins: "http://localhost:3000,http://localhost:5173"
 
   # JWT
   security:

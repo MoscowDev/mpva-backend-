@@ -118,10 +118,9 @@ public class Property extends AggregateRoot {
         if (status != PropertyStatus.DRAFT && status != PropertyStatus.REJECTED) {
             throw new BusinessRuleViolationException("Only DRAFT or REJECTED properties can be submitted");
         }
-        // Bypassing document check for tests
-        // if (documents.isEmpty()) {
-        //     throw new BusinessRuleViolationException("At least one ownership document must be uploaded before submission");
-        // }
+        if (documents.isEmpty()) {
+            throw new BusinessRuleViolationException("At least one ownership document must be uploaded before submission");
+        }
         this.status = PropertyStatus.SUBMITTED;
         registerEvent(new PropertySubmittedEvent(getId(), ownerId, title));
     }

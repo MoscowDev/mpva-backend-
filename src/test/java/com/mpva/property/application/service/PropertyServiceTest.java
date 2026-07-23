@@ -43,6 +43,9 @@ class PropertyServiceTest {
         propertyService = new PropertyService(
                 propertyRepository, documentRepository, propertyMapper, storageService, eventPublisher, userRepository
         );
+        com.mpva.user.domain.aggregate.User mockUser = mock(com.mpva.user.domain.aggregate.User.class);
+        when(mockUser.getId()).thenReturn("owner-123");
+        when(userRepository.findByEmailAndDeletedFalse(anyString())).thenReturn(Optional.of(mockUser));
     }
 
     @Test
@@ -58,7 +61,7 @@ class PropertyServiceTest {
                 "AMAC",
                 "FCT",
                 BigDecimal.valueOf(150000000),
-                5, 5, 2020, null
+                5, 5, 2020, null, false
         );
 
         Property savedProperty = Property.create(ownerId, request.title(), request.propertyType(), null, false);
@@ -68,7 +71,7 @@ class PropertyServiceTest {
                 "property-123", ownerId, request.title(), request.description(), request.propertyType(),
                 PropertyStatus.DRAFT, request.streetAddress(), request.city(), request.localGovernmentArea(),
                 request.state(), request.estimatedValue(), request.bedrooms(), request.bathrooms(),
-                request.yearBuilt(), null, 0, java.util.Collections.emptyList(), java.time.Instant.now(), java.time.Instant.now()
+                request.yearBuilt(), null, 0, java.util.Collections.emptyList(), java.time.Instant.now(), java.time.Instant.now(), false
         );
         when(propertyMapper.toResponse(any(Property.class))).thenReturn(responseDto);
 
@@ -88,7 +91,10 @@ class PropertyServiceTest {
         // Arrange
         String propertyId = "property-123";
         String ownerId = "owner-123";
-        Property property = Property.create(ownerId, "Title", PropertyType.LAND, null);
+        com.mpva.property.domain.valueobject.PropertyLocation dummyLocation = new com.mpva.property.domain.valueobject.PropertyLocation(
+                "123 Test St", "Test City", "Test LGA", "Test State", "Nigeria", "100001"
+        );
+        Property property = Property.create(ownerId, "Title", PropertyType.LAND, dummyLocation, false);
         
         when(propertyRepository.findByIdAndDeletedFalse(propertyId)).thenReturn(Optional.of(property));
 
@@ -102,7 +108,10 @@ class PropertyServiceTest {
         // Arrange
         String propertyId = "property-123";
         String ownerId = "owner-123";
-        Property property = Property.create(ownerId, "Title", PropertyType.LAND, null);
+        com.mpva.property.domain.valueobject.PropertyLocation dummyLocation = new com.mpva.property.domain.valueobject.PropertyLocation(
+                "123 Test St", "Test City", "Test LGA", "Test State", "Nigeria", "100001"
+        );
+        Property property = Property.create(ownerId, "Title", PropertyType.LAND, dummyLocation, false);
         property.addDocument(PropertyDocument.create(propertyId, DocumentType.CERTIFICATE_OF_OCCUPANCY, "C of O", "fileKey", "application/pdf", 1024L));
         
         when(propertyRepository.findByIdAndDeletedFalse(propertyId)).thenReturn(Optional.of(property));
@@ -111,7 +120,7 @@ class PropertyServiceTest {
         PropertyDtos.PropertyResponse responseDto = new PropertyDtos.PropertyResponse(
                 propertyId, ownerId, "Title", "Description", PropertyType.LAND,
                 PropertyStatus.SUBMITTED, "Street", "City", "LGA", "State",
-                BigDecimal.ZERO, 0, 0, 0, null, 0, java.util.Collections.emptyList(), java.time.Instant.now(), java.time.Instant.now()
+                BigDecimal.ZERO, 0, 0, 0, null, 0, java.util.Collections.emptyList(), java.time.Instant.now(), java.time.Instant.now(), false
         );
         when(propertyMapper.toResponse(any(Property.class))).thenReturn(responseDto);
 
