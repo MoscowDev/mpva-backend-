@@ -40,7 +40,5 @@ springdoc:
 mpva:
   cors:
     allowed-origins: "http://localhost:3000,http://localhost:5173"
-  storage:
-    provider: local
   rate-limit:
     enabled: false

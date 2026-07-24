@@ -19,8 +19,6 @@ logging:
     com.mpva: DEBUG
 
 mpva:
-  storage:
-    provider: local
   rate-limit:
     enabled: false
   security:

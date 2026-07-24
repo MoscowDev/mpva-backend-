@@ -15,7 +15,5 @@ springdoc:
     enabled: false
 
 mpva:
-  storage:
-    provider: s3
   rate-limit:
     enabled: true
