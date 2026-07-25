@@ -23,6 +23,8 @@ public final class PropertyDtos {
             @NotBlank String city,
             String localGovernmentArea,
             @NotBlank String state,
+            @NotBlank String country,
+            @NotBlank String postalCode,
             @Positive BigDecimal estimatedValue,
             Integer bedrooms,
             Integer bathrooms,

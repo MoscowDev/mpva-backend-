@@ -18,6 +18,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import com.mpva.property.domain.valueobject.PropertyLocation;
 
 import java.math.BigDecimal;
 import java.util.Optional;
@@ -29,6 +30,8 @@ import static org.mockito.Mockito.*;
 class PropertyServiceTest {
 
     private PropertyService propertyService;
+    private Property property;
+    private PropertyLocation propertyLocation;  
 
     @Mock private PropertyRepository propertyRepository;
     @Mock private PropertyDocumentRepository documentRepository;
@@ -57,18 +60,34 @@ class PropertyServiceTest {
                 "Maitama",
                 "AMAC",
                 "FCT",
+                "Nigeria",
+                "100001",
                 BigDecimal.valueOf(150000000),
-                5, 5, 2020, null
+                5, 5, 2020, null,false
         );
 
-        Property savedProperty = Property.create(ownerId, request.title(), request.propertyType(), null, false);
-        when(propertyRepository.save(any(Property.class))).thenReturn(savedProperty);
+        PropertyLocation location = new PropertyLocation(
+        request.streetAddress(),
+        request.city(),
+        request.localGovernmentArea(),
+        request.state(),
+        request.country(),
+        request.postalCode()
+);
+
+Property savedProperty = Property.create(
+        ownerId,
+        request.title(),
+        request.propertyType(),
+        location,
+        false
+);
         
         PropertyDtos.PropertyResponse responseDto = new PropertyDtos.PropertyResponse(
                 "property-123", ownerId, request.title(), request.description(), request.propertyType(),
                 PropertyStatus.DRAFT, request.streetAddress(), request.city(), request.localGovernmentArea(),
                 request.state(), request.estimatedValue(), request.bedrooms(), request.bathrooms(),
-                request.yearBuilt(), null, 0, java.util.Collections.emptyList(), java.time.Instant.now(), java.time.Instant.now()
+                request.yearBuilt(), null, 0, java.util.Collections.emptyList(), java.time.Instant.now(), java.time.Instant.now(),false
         );
         when(propertyMapper.toResponse(any(Property.class))).thenReturn(responseDto);
 
@@ -88,9 +107,24 @@ class PropertyServiceTest {
         // Arrange
         String propertyId = "property-123";
         String ownerId = "owner-123";
-        Property property = Property.create(ownerId, "Title", PropertyType.LAND, null);
         
-        when(propertyRepository.findByIdAndDeletedFalse(propertyId)).thenReturn(Optional.of(property));
+        
+        when(propertyRepository.findByIdAndDeletedFalse(propertyId)).thenReturn(Optional.of(property));PropertyLocation location = new PropertyLocation(
+        "Street",
+        "City",
+        "LGA",
+        "State",
+        "Country",
+        "PostalCode"
+);
+
+Property property = Property.create(
+        ownerId,
+        "Title",
+        PropertyType.LAND,
+        location,
+        false
+);
 
         // Act & Assert (Should fail because no documents are attached in DRAFT)
         assertThrows(BusinessRuleViolationException.class, () -> propertyService.submitProperty(propertyId, ownerId));
@@ -102,7 +136,7 @@ class PropertyServiceTest {
         // Arrange
         String propertyId = "property-123";
         String ownerId = "owner-123";
-        Property property = Property.create(ownerId, "Title", PropertyType.LAND, null);
+        Property property = Property.create(ownerId, "Title", PropertyType.LAND, null, false);
         property.addDocument(PropertyDocument.create(propertyId, DocumentType.CERTIFICATE_OF_OCCUPANCY, "C of O", "fileKey", "application/pdf", 1024L));
         
         when(propertyRepository.findByIdAndDeletedFalse(propertyId)).thenReturn(Optional.of(property));
@@ -111,7 +145,7 @@ class PropertyServiceTest {
         PropertyDtos.PropertyResponse responseDto = new PropertyDtos.PropertyResponse(
                 propertyId, ownerId, "Title", "Description", PropertyType.LAND,
                 PropertyStatus.SUBMITTED, "Street", "City", "LGA", "State",
-                BigDecimal.ZERO, 0, 0, 0, null, 0, java.util.Collections.emptyList(), java.time.Instant.now(), java.time.Instant.now()
+                BigDecimal.ZERO, 0, 0, 0, null, 0, java.util.Collections.emptyList(), java.time.Instant.now(), java.time.Instant.now(), false
         );
         when(propertyMapper.toResponse(any(Property.class))).thenReturn(responseDto);
 
